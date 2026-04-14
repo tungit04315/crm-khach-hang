@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,13 +12,28 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
         /* Custom Scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #f1f1f1; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
 
         /* Loader */
         .loader {
@@ -28,13 +44,47 @@
             height: 20px;
             animation: spin 1s linear infinite;
         }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
 
         /* Toast Animation */
-        .toast-enter { animation: slideIn 0.3s ease-out forwards; }
-        .toast-exit { animation: fadeOut 0.3s ease-in forwards; }
-        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-        @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+        .toast-enter {
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        .toast-exit {
+            animation: fadeOut 0.3s ease-in forwards;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
 
         /* Glassmorphism */
         .glass {
@@ -45,21 +95,28 @@
         }
     </style>
 </head>
+
 <body class="bg-gray-50 text-gray-800 antialiased h-screen overflow-hidden">
 
     <!-- TOAST CONTAINER -->
     <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2"></div>
 
     <!-- ================== MÀN HÌNH ĐĂNG NHẬP ================== -->
-    <div id="login-view" class="fixed inset-0 bg-gradient-to-br from-blue-900 via-indigo-800 to-purple-900 flex items-center justify-center z-40 transition-opacity duration-500">
+    <div id="login-view"
+        class="fixed inset-0 bg-gradient-to-br from-blue-900 via-indigo-800 to-purple-900 flex items-center justify-center z-40 transition-opacity duration-500">
         <div class="glass p-8 rounded-2xl shadow-2xl w-full max-w-md mx-4 relative overflow-hidden">
             <!-- Decorative circle -->
-            <div class="absolute -top-10 -right-10 w-32 h-32 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
-            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-70"></div>
-            
+            <div
+                class="absolute -top-10 -right-10 w-32 h-32 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-70">
+            </div>
+            <div
+                class="absolute -bottom-10 -left-10 w-32 h-32 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-70">
+            </div>
+
             <div class="relative z-10">
                 <div class="text-center mb-8">
-                    <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-4">
+                    <div
+                        class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 text-blue-600 mb-4">
                         <i class="ph ph-users-three text-3xl"></i>
                     </div>
                     <h2 class="text-2xl font-bold text-gray-900">Đăng Nhập Hệ Thống</h2>
@@ -70,23 +127,30 @@
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Tài khoản</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <div
+                                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <i class="ph ph-user"></i>
                             </div>
-                            <input type="text" id="username" placeholder="Nhập: tài khoản đăng nhập" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm" required>
+                            <input type="text" id="username" placeholder="Nhập: tài khoản đăng nhập"
+                                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
+                                required>
                         </div>
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
                         <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <div
+                                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <i class="ph ph-lock-key"></i>
                             </div>
-                            <input type="password" id="password" placeholder="Nhập: mật khẩu đăng nhập" class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm" required>
+                            <input type="password" id="password" placeholder="Nhập: mật khẩu đăng nhập"
+                                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 bg-white/50 backdrop-blur-sm"
+                                required>
                         </div>
                     </div>
                     <div class="pt-2">
-                        <button type="submit" id="btn-login" class="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+                        <button type="submit" id="btn-login"
+                            class="w-full flex justify-center items-center gap-2 py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                             <span>Đăng nhập</span>
                             <div id="login-loader" class="loader hidden"></div>
                         </button>
@@ -116,7 +180,9 @@
                             <i class="ph ph-user-circle text-lg"></i>
                             <span class="font-medium">Admin</span>
                         </div>
-                        <button id="btn-logout" class="text-gray-500 hover:text-red-600 transition-colors p-2 rounded-lg hover:bg-red-50" title="Đăng xuất">
+                        <button id="btn-logout"
+                            class="text-gray-500 hover:text-red-600 transition-colors p-2 rounded-lg hover:bg-red-50"
+                            title="Đăng xuất">
                             <i class="ph ph-sign-out text-xl"></i>
                         </button>
                     </div>
@@ -127,11 +193,12 @@
         <!-- Main Content -->
         <main class="flex-1 overflow-y-auto bg-gray-50 p-4 sm:p-6 lg:p-8">
             <div class="max-w-7xl mx-auto space-y-6">
-                
+
                 <!-- Stats Row -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl">
+                        <div
+                            class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center text-2xl">
                             <i class="ph ph-users"></i>
                         </div>
                         <div>
@@ -140,7 +207,8 @@
                         </div>
                     </div>
                     <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl">
+                        <div
+                            class="w-12 h-12 rounded-full bg-yellow-100 text-yellow-600 flex items-center justify-center text-2xl">
                             <i class="ph ph-star"></i>
                         </div>
                         <div>
@@ -149,7 +217,8 @@
                         </div>
                     </div>
                     <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-2xl">
+                        <div
+                            class="w-12 h-12 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-2xl">
                             <i class="ph ph-chart-line-up"></i>
                         </div>
                         <div>
@@ -158,7 +227,8 @@
                         </div>
                     </div>
                     <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-2xl">
+                        <div
+                            class="w-12 h-12 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center text-2xl">
                             <i class="ph ph-user-list"></i>
                         </div>
                         <div>
@@ -169,25 +239,30 @@
                 </div>
 
                 <!-- Toolbar (Search, Filter, Add) -->
-                <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-center">
+                <div
+                    class="bg-white p-4 rounded-xl border border-gray-100 shadow-sm flex flex-col sm:flex-row gap-4 justify-between items-center">
                     <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                         <!-- Search -->
                         <div class="relative w-full sm:w-64">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <div
+                                class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                                 <i class="ph ph-magnifying-glass"></i>
                             </div>
-                            <input type="text" id="search-input" placeholder="Tìm tên hoặc SĐT..." class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <input type="text" id="search-input" placeholder="Tìm tên hoặc SĐT..."
+                                class="block w-full pl-10 pr-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                         </div>
                         <!-- Filter -->
-                        <select id="filter-select" class="block w-full sm:w-40 pl-3 pr-8 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm bg-white">
+                        <select id="filter-select"
+                            class="block w-full sm:w-40 pl-3 pr-8 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm bg-white">
                             <option value="all">Tất cả phân loại</option>
                             <option value="VIP">Khách VIP</option>
                             <option value="Tiềm năng">Tiềm năng</option>
                             <option value="Thường">Khách thường</option>
                         </select>
                     </div>
-                    
-                    <button id="btn-add-new" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">
+
+                    <button id="btn-add-new"
+                        class="w-full sm:w-auto flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm">
                         <i class="ph ph-plus-circle text-lg"></i>
                         Thêm Khách Hàng
                     </button>
@@ -199,18 +274,30 @@
                         <table class="min-w-full divide-y divide-gray-200">
                             <thead class="bg-gray-50">
                                 <tr>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Khách hàng</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Liên hệ</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Hồ sơ ảnh</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phân loại</th>
-                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ngày tạo</th>
-                                    <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Thao tác</th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Khách hàng</th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Liên hệ</th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Hồ sơ ảnh</th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Phân loại</th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Ngày tạo</th>
+                                    <th scope="col"
+                                        class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        Thao tác</th>
                                 </tr>
                             </thead>
                             <tbody id="customer-tbody" class="bg-white divide-y divide-gray-200">
                                 <!-- Dữ liệu render tại đây -->
                                 <tr>
-                                    <td colspan="5" class="px-6 py-10 text-center text-gray-500">
+                                    <td colspan="6" class="px-6 py-10 text-center text-gray-500">
                                         <div class="flex flex-col items-center justify-center gap-2">
                                             <div class="loader mb-2"></div>
                                             Đang tải dữ liệu...
@@ -221,8 +308,10 @@
                         </table>
                     </div>
                     <!-- Empty State (Hidden by default) -->
-                    <div id="empty-state" class="hidden flex flex-col items-center justify-center py-12 px-4 text-center">
-                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-4">
+                    <div id="empty-state"
+                        class="hidden flex flex-col items-center justify-center py-12 px-4 text-center">
+                        <div
+                            class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 mb-4">
                             <i class="ph ph-users-slash text-4xl"></i>
                         </div>
                         <h3 class="text-lg font-medium text-gray-900">Không tìm thấy khách hàng</h3>
@@ -235,8 +324,10 @@
     </div>
 
     <!-- ================== MODAL THÊM / SỬA ================== -->
-    <div id="customer-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4 transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]" id="modal-content">
+    <div id="customer-modal"
+        class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-lg mx-4 transform scale-95 transition-transform duration-300 flex flex-col max-h-[90vh]"
+            id="modal-content">
             <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center shrink-0">
                 <h3 class="text-lg font-bold text-gray-900" id="modal-title">Thêm Khách Hàng Mới</h3>
                 <button type="button" id="btn-close-modal" class="text-gray-400 hover:text-gray-500 focus:outline-none">
@@ -245,31 +336,38 @@
             </div>
             <form id="customer-form" class="p-6 space-y-4 overflow-y-auto">
                 <input type="hidden" id="form-id">
-                
+
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Tên khách hàng / Cửa hàng <span class="text-red-500">*</span></label>
-                    <input type="text" id="form-name" required class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tên khách hàng / Cửa hàng <span
+                            class="text-red-500">*</span></label>
+                    <input type="text" id="form-name" required
+                        class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                 </div>
-                
+
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại <span class="text-red-500">*</span></label>
-                        <input type="tel" id="form-phone" required class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Số điện thoại <span
+                                class="text-red-500">*</span></label>
+                        <input type="tel" id="form-phone" required
+                            class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">SĐT Chủ hộ KD</label>
-                        <input type="tel" id="form-owner-phone" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">E-Mail</label>
+                        <input type="email" id="form-owner-phone"
+                            class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                     </div>
                 </div>
 
                 <div class="space-y-3">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Địa chỉ kinh doanh</label>
-                        <input type="text" id="form-address" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <input type="text" id="form-address"
+                            class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Địa chỉ thường trú (VNID)</label>
-                        <input type="text" id="form-vnid-address" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                        <input type="text" id="form-vnid-address"
+                            class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                     </div>
                 </div>
 
@@ -278,81 +376,96 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-medium text-gray-700 mb-1">Chủ tài khoản</label>
-                            <input type="text" id="form-bank-owner" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <input type="text" id="form-bank-owner"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-gray-700 mb-1">Số tài khoản</label>
-                            <input type="text" id="form-bank-account" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <input type="text" id="form-bank-account"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-gray-700 mb-1">Ngân hàng</label>
-                            <input type="text" id="form-bank-name" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <input type="text" id="form-bank-name"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-medium text-gray-700 mb-1">Chi nhánh</label>
-                            <input type="text" id="form-bank-branch" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
+                            <input type="text" id="form-bank-branch"
+                                class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm">
                         </div>
                     </div>
                 </div>
 
                 <div class="space-y-3 border-t border-gray-100 pt-3">
                     <p class="text-sm font-semibold text-gray-900">Hồ sơ đính kèm (Lưu dạng ảnh)</p>
-                    
+
                     <div>
                         <label class="block text-xs font-medium text-gray-700 mb-1">1. Giấy phép kinh doanh</label>
-                        <input type="file" id="form-img-gpkd" accept="image/*" class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                        <input type="file" id="form-img-gpkd" accept="image/*"
+                            class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
                         <div id="preview-gpkd" class="mt-2 hidden"></div>
                     </div>
-                    
+
                     <div>
                         <label class="block text-xs font-medium text-gray-700 mb-1">2. Căn cước công dân (2 mặt)</label>
-                        <input type="file" id="form-img-cccd" accept="image/*" multiple class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                        <input type="file" id="form-img-cccd" accept="image/*" multiple
+                            class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
                         <div id="preview-cccd" class="mt-2 hidden flex flex-wrap gap-2"></div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-medium text-gray-700 mb-1">3. Ảnh cửa hàng</label>
-                        <input type="file" id="form-img-store" accept="image/*" class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                        <input type="file" id="form-img-store" accept="image/*"
+                            class="block w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
                         <div id="preview-store" class="mt-2 hidden"></div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Phân loại <span class="text-red-500">*</span></label>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phân loại <span
+                            class="text-red-500">*</span></label>
                     <div class="grid grid-cols-3 gap-3">
                         <label class="relative flex cursor-pointer">
                             <input type="radio" name="form-category" value="Thường" class="peer sr-only" checked>
-                            <div class="w-full text-center px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-600 transition-all">
+                            <div
+                                class="w-full text-center px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-600 transition-all">
                                 Thường
                             </div>
                         </label>
                         <label class="relative flex cursor-pointer">
                             <input type="radio" name="form-category" value="Tiềm năng" class="peer sr-only">
-                            <div class="w-full text-center px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-green-500 peer-checked:bg-green-50 peer-checked:text-green-600 transition-all">
+                            <div
+                                class="w-full text-center px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-green-500 peer-checked:bg-green-50 peer-checked:text-green-600 transition-all">
                                 Tiềm năng
                             </div>
                         </label>
                         <label class="relative flex cursor-pointer">
                             <input type="radio" name="form-category" value="VIP" class="peer sr-only">
-                            <div class="w-full text-center px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 peer-checked:text-yellow-600 transition-all">
+                            <div
+                                class="w-full text-center px-3 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-600 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 peer-checked:text-yellow-600 transition-all">
                                 VIP
                             </div>
                         </label>
                     </div>
                 </div>
-                
+
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Ghi chú</label>
-                    <textarea id="form-notes" rows="2" class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"></textarea>
+                    <textarea id="form-notes" rows="2"
+                        class="block w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 text-sm"></textarea>
                 </div>
 
                 <div class="pt-4 flex justify-end gap-3 border-t border-gray-100 mt-6 sticky bottom-0 bg-white pb-2">
-                    <button type="button" id="btn-cancel-modal" class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
+                    <button type="button" id="btn-cancel-modal"
+                        class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none">
                         Hủy
                     </button>
-                    <button type="submit" id="btn-save-customer" class="flex items-center gap-2 px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none">
+                    <button type="submit" id="btn-save-customer"
+                        class="flex items-center gap-2 px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none">
                         <span>Lưu thông tin</span>
-                        <div id="save-loader" class="loader hidden !w-4 !h-4 !border-2 !border-white !border-t-transparent"></div>
+                        <div id="save-loader"
+                            class="loader hidden !w-4 !h-4 !border-2 !border-white !border-t-transparent"></div>
                     </button>
                 </div>
             </form>
@@ -360,18 +473,24 @@
     </div>
 
     <!-- ================== MODAL XÁC NHẬN XÓA ================== -->
-    <div id="delete-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 transform scale-95 transition-transform duration-300 p-6 text-center">
-            <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-3xl mx-auto mb-4">
+    <div id="delete-modal"
+        class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden opacity-0 transition-opacity duration-300">
+        <div
+            class="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 transform scale-95 transition-transform duration-300 p-6 text-center">
+            <div
+                class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-3xl mx-auto mb-4">
                 <i class="ph ph-warning-circle"></i>
             </div>
             <h3 class="text-lg font-bold text-gray-900 mb-2">Xóa Khách Hàng?</h3>
-            <p class="text-sm text-gray-500 mb-6">Bạn có chắc chắn muốn xóa dữ liệu này không? Hành động này không thể hoàn tác.</p>
+            <p class="text-sm text-gray-500 mb-6">Bạn có chắc chắn muốn xóa dữ liệu này không? Hành động này không thể
+                hoàn tác.</p>
             <div class="flex justify-center gap-3">
-                <button type="button" onclick="closeDeleteModal()" class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 w-1/2">
+                <button type="button" onclick="closeDeleteModal()"
+                    class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 w-1/2">
                     Hủy
                 </button>
-                <button type="button" id="btn-confirm-delete" class="px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 w-1/2 flex justify-center items-center gap-2">
+                <button type="button" id="btn-confirm-delete"
+                    class="px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-red-600 hover:bg-red-700 w-1/2 flex justify-center items-center gap-2">
                     <span>Xóa</span>
                 </button>
             </div>
@@ -379,11 +498,14 @@
     </div>
 
     <!-- ================== LIGHTBOX MODAL ================== -->
-    <div id="lightbox-modal" class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
-        <button onclick="closeLightbox()" class="absolute top-5 right-5 text-white hover:text-gray-300 focus:outline-none">
+    <div id="lightbox-modal"
+        class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
+        <button onclick="closeLightbox()"
+            class="absolute top-5 right-5 text-white hover:text-gray-300 focus:outline-none">
             <i class="ph ph-x text-4xl"></i>
         </button>
-        <div class="max-w-[90%] max-h-[90vh] overflow-auto flex flex-col items-center justify-center gap-4" id="lightbox-container">
+        <div class="max-w-[90%] max-h-[90vh] overflow-auto flex flex-col items-center justify-center gap-4"
+            id="lightbox-container">
         </div>
     </div>
 
@@ -394,9 +516,21 @@
         import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, onSnapshot, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-crm-app';
-        
+        // Cấu hình dự phòng nếu chạy ở máy chủ cục bộ (local). 
+        const defaultFirebaseConfig = {
+            apiKey: "AIzaSyDKbvR6qTHVyzfUIBVELJCKSjKn6JYnKFU",
+            authDomain: "crm-mini-fa809.firebaseapp.com",
+            projectId: "crm-mini-fa809",
+            storageBucket: "crm-mini-fa809.firebasestorage.app",
+            messagingSenderId: "646060870448",
+            appId: "1:646060870448:web:6fef44eb55815315dc56f5",
+            measurementId: "G-E5CQE7BGKW"
+        };
+
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultFirebaseConfig;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : defaultFirebaseConfig.appId;
+
+        // Khởi tạo Firebase duy nhất 1 lần bằng bản 11.6.1
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
@@ -406,17 +540,17 @@
         let unsubscribeSnapshot = null;
         let customersData = [];
         let customerToDelete = null;
-        let currentImages = { gpkd: null, cccd: [], store: null }; // Thêm trạng thái quản lý ảnh
+        let currentImages = { gpkd: null, cccd: [], store: null }; // Quản lý ảnh đính kèm
 
         // --- 3. TIỆN ÍCH UI (TOAST, MODAL) ---
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = `toast-enter flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg text-white text-sm max-w-xs ${type === 'success' ? 'bg-green-600' : 'bg-red-600'}`;
-            
+
             const icon = type === 'success' ? '<i class="ph ph-check-circle text-xl"></i>' : '<i class="ph ph-warning-circle text-xl"></i>';
             toast.innerHTML = `${icon} <span>${message}</span>`;
-            
+
             container.appendChild(toast);
 
             setTimeout(() => {
@@ -427,12 +561,12 @@
 
         const modal = document.getElementById('customer-modal');
         const modalContent = document.getElementById('modal-content');
-        
+
         window.openModal = (mode, id = null) => {
             const form = document.getElementById('customer-form');
             form.reset();
             document.getElementById('form-id').value = '';
-            
+
             // Reset ảnh
             currentImages = { gpkd: null, cccd: [], store: null };
             document.getElementById('preview-gpkd').innerHTML = '';
@@ -441,7 +575,7 @@
             document.getElementById('preview-cccd').classList.add('hidden');
             document.getElementById('preview-store').innerHTML = '';
             document.getElementById('preview-store').classList.add('hidden');
-            
+
             if (mode === 'add') {
                 document.getElementById('modal-title').textContent = 'Thêm Khách Hàng Mới';
             } else if (mode === 'edit' && id) {
@@ -459,7 +593,7 @@
                     document.getElementById('form-bank-name').value = customer.bankName || '';
                     document.getElementById('form-bank-branch').value = customer.bankBranch || '';
                     document.getElementById('form-notes').value = customer.notes || '';
-                    
+
                     // Set radio
                     const radios = document.getElementsByName('form-category');
                     for (let r of radios) {
@@ -469,7 +603,7 @@
                     // Load ảnh đã lưu
                     if (customer.images) {
                         currentImages = { gpkd: customer.images.gpkd || null, cccd: customer.images.cccd || [], store: customer.images.store || null };
-                        
+
                         if (currentImages.gpkd) {
                             document.getElementById('preview-gpkd').classList.remove('hidden');
                             document.getElementById('preview-gpkd').innerHTML = `<img src="${currentImages.gpkd}" class="h-16 w-16 object-cover rounded shadow-sm border border-gray-200">`;
@@ -487,7 +621,6 @@
             }
 
             modal.classList.remove('hidden');
-            // Trigger animation
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
                 modalContent.classList.remove('scale-95');
@@ -515,9 +648,9 @@
             setTimeout(() => { deleteModal.classList.add('hidden'); }, 300);
         };
 
-        document.getElementById('btn-add-new').addEventListener('click', () => openModal('add'));
-        document.getElementById('btn-close-modal').addEventListener('click', closeModal);
-        document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+        document.getElementById('btn-add-new').addEventListener('click', () => window.openModal('add'));
+        document.getElementById('btn-close-modal').addEventListener('click', window.closeModal);
+        document.getElementById('btn-cancel-modal').addEventListener('click', window.closeModal);
 
         // --- XỬ LÝ ẢNH (NÉN & LƯU TRỮ TRÌNH DUYỆT) ---
         const compressImage = (file) => {
@@ -543,16 +676,15 @@
             });
         };
 
-        // Lắng nghe sự kiện chọn ảnh của các thẻ input
         document.getElementById('form-img-gpkd').addEventListener('change', async (e) => {
-            if(e.target.files[0]) {
+            if (e.target.files[0]) {
                 currentImages.gpkd = await compressImage(e.target.files[0]);
                 document.getElementById('preview-gpkd').classList.remove('hidden');
                 document.getElementById('preview-gpkd').innerHTML = `<img src="${currentImages.gpkd}" class="h-16 w-16 object-cover rounded shadow-sm border border-gray-200">`;
             }
         });
         document.getElementById('form-img-store').addEventListener('change', async (e) => {
-            if(e.target.files[0]) {
+            if (e.target.files[0]) {
                 currentImages.store = await compressImage(e.target.files[0]);
                 document.getElementById('preview-store').classList.remove('hidden');
                 document.getElementById('preview-store').innerHTML = `<img src="${currentImages.store}" class="h-16 w-16 object-cover rounded shadow-sm border border-gray-200">`;
@@ -561,12 +693,12 @@
         document.getElementById('form-img-cccd').addEventListener('change', async (e) => {
             currentImages.cccd = [];
             let previewHtml = '';
-            for(let file of e.target.files) {
+            for (let file of e.target.files) {
                 const b64 = await compressImage(file);
                 currentImages.cccd.push(b64);
                 previewHtml += `<img src="${b64}" class="h-16 w-16 object-cover rounded shadow-sm border border-gray-200">`;
             }
-            if(previewHtml) {
+            if (previewHtml) {
                 document.getElementById('preview-cccd').classList.remove('hidden');
                 document.getElementById('preview-cccd').innerHTML = previewHtml;
             }
@@ -575,7 +707,7 @@
         // --- LIGHTBOX ---
         const lightboxModal = document.getElementById('lightbox-modal');
         const lightboxContainer = document.getElementById('lightbox-container');
-        
+
         window.openLightbox = (imagesJson) => {
             const images = JSON.parse(decodeURIComponent(imagesJson));
             lightboxContainer.innerHTML = images.map(src => `<img src="${src}" class="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl">`).join('');
@@ -603,7 +735,7 @@
             if (user === 'admin' && pass === 'tungdeptrai') {
                 loader.classList.remove('hidden');
                 btn.classList.add('opacity-80', 'cursor-not-allowed');
-                
+
                 try {
                     // Firebase Auth under the hood
                     if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -612,7 +744,7 @@
                         await signInAnonymously(auth);
                     }
                     showToast('Đăng nhập thành công!');
-                    
+
                     // Chuyển view
                     loginView.classList.add('opacity-0');
                     setTimeout(() => {
@@ -640,7 +772,22 @@
             document.getElementById('login-form').reset();
         });
 
-        // Lắng nghe auth state để lấy dữ liệu
+        // 3. Authentication (RULE 3: Auth Before Queries)
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (err) {
+                console.error("Auth fail:", err);
+                showToast("Không thể kết nối máy chủ Auth", "error");
+            }
+        };
+        initAuth();
+
+        // Lắng nghe auth state để lấy dữ liệu. Bỏ đoạn code cũ khai báo sai biến customers
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
             if (user) {
@@ -648,29 +795,35 @@
             } else {
                 if (unsubscribeSnapshot) unsubscribeSnapshot();
                 customersData = [];
+                document.getElementById('customer-tbody').innerHTML = `
+                    <tr>
+                        <td colspan="6" class="px-6 py-10 text-center text-gray-500">
+                            Vui lòng đăng nhập để xem dữ liệu...
+                        </td>
+                    </tr>
+                `;
             }
         });
 
         // --- 5. CRUD & FIRESTORE LOGIC ---
         function fetchData(uid) {
-            // Theo Rule 1: artifacts/{appId}/users/{userId}/{collectionName}
+            // Theo chuẩn đường dẫn của hệ thống (Rule 1)
             const customersRef = collection(db, 'artifacts', appId, 'users', uid, 'customers');
-            
-            // Theo Rule 2: Không dùng orderBy, where phức tạp
-            unsubscribeSnapshot = onSnapshot(customersRef, 
+
+            unsubscribeSnapshot = onSnapshot(customersRef,
                 (snapshot) => {
                     customersData = [];
                     snapshot.forEach((doc) => {
                         customersData.push({ id: doc.id, ...doc.data() });
                     });
-                    
+
                     // Sort local bằng JS (mới nhất lên đầu)
                     customersData.sort((a, b) => {
                         const timeA = a.createdAt?.toMillis() || 0;
                         const timeB = b.createdAt?.toMillis() || 0;
                         return timeB - timeA;
                     });
-                    
+
                     renderTable();
                     updateStats();
                 },
@@ -684,7 +837,7 @@
         // Lưu / Cập nhật
         document.getElementById('customer-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if(!currentUser) return;
+            if (!currentUser) return;
 
             const id = document.getElementById('form-id').value;
             const name = document.getElementById('form-name').value.trim();
@@ -697,7 +850,7 @@
             const bankName = document.getElementById('form-bank-name').value.trim();
             const bankBranch = document.getElementById('form-bank-branch').value.trim();
             const notes = document.getElementById('form-notes').value.trim();
-            
+
             let category = 'Thường';
             const radios = document.getElementsByName('form-category');
             for (let r of radios) { if (r.checked) category = r.value; }
@@ -709,10 +862,10 @@
 
             try {
                 const customersRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customers');
-                const data = { 
-                    name, phone, ownerPhone, address, vnidAddress, 
-                    bankOwner, bankAccount, bankName, bankBranch, 
-                    category, notes, images: currentImages 
+                const data = {
+                    name, phone, ownerPhone, address, vnidAddress,
+                    bankOwner, bankAccount, bankName, bankBranch,
+                    category, notes, images: currentImages
                 };
 
                 if (id) {
@@ -724,7 +877,7 @@
                     await addDoc(customersRef, { ...data, createdAt: serverTimestamp() });
                     showToast("Thêm mới thành công!");
                 }
-                closeModal();
+                window.closeModal();
             } catch (error) {
                 console.error(error);
                 showToast("Có lỗi xảy ra, thử lại sau!", "error");
@@ -736,12 +889,12 @@
 
         // Xóa
         document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
-            if(!currentUser || !customerToDelete) return;
-            
+            if (!currentUser || !customerToDelete) return;
+
             try {
                 await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customers', customerToDelete));
                 showToast("Đã xóa khách hàng!");
-                closeDeleteModal();
+                window.closeDeleteModal();
             } catch (error) {
                 console.error(error);
                 showToast("Lỗi khi xóa!", "error");
@@ -750,7 +903,7 @@
 
         // --- 6. RENDER LOGIC ---
         function getCategoryBadge(category) {
-            switch(category) {
+            switch (category) {
                 case 'VIP': return `<span class="px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800"><i class="ph-fill ph-star mr-1"></i> VIP</span>`;
                 case 'Tiềm năng': return `<span class="px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800"><i class="ph-fill ph-chart-line-up mr-1"></i> Tiềm năng</span>`;
                 default: return `<span class="px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Thường</span>`;
@@ -758,9 +911,9 @@
         }
 
         function formatDate(timestamp) {
-            if(!timestamp) return 'Vừa xong';
+            if (!timestamp) return 'Vừa xong';
             const date = timestamp.toDate();
-            return date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', {hour: '2-digit', minute:'2-digit'});
+            return date.toLocaleDateString('vi-VN') + ' ' + date.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
         }
 
         function renderTable() {
@@ -786,12 +939,12 @@
             tbody.innerHTML = filteredData.map(c => {
                 // Tạo badge cho ảnh đính kèm
                 let imagesBadge = '';
-                if(c.images) {
-                    if(c.images.gpkd) imagesBadge += `<button onclick="openLightbox('${encodeURIComponent(JSON.stringify([c.images.gpkd]))}')" class="inline-flex items-center gap-1 bg-blue-50 text-blue-600 px-2 py-1 rounded text-xs hover:bg-blue-100 transition-colors mb-1 mr-1"><i class="ph-fill ph-file-text"></i> GPKD</button>`;
-                    if(c.images.cccd && c.images.cccd.length > 0) imagesBadge += `<button onclick="openLightbox('${encodeURIComponent(JSON.stringify(c.images.cccd))}')" class="inline-flex items-center gap-1 bg-purple-50 text-purple-600 px-2 py-1 rounded text-xs hover:bg-purple-100 transition-colors mb-1 mr-1"><i class="ph-fill ph-identification-card"></i> CCCD</button>`;
-                    if(c.images.store) imagesBadge += `<button onclick="openLightbox('${encodeURIComponent(JSON.stringify([c.images.store]))}')" class="inline-flex items-center gap-1 bg-teal-50 text-teal-600 px-2 py-1 rounded text-xs hover:bg-teal-100 transition-colors mb-1 mr-1"><i class="ph-fill ph-storefront"></i> Cửa hàng</button>`;
+                if (c.images) {
+                    if (c.images.gpkd) imagesBadge += `<button onclick="window.openLightbox('${encodeURIComponent(JSON.stringify([c.images.gpkd]))}')" class="inline-flex items-center gap-1 bg-blue-50 text-blue-600 px-2 py-1 rounded text-xs hover:bg-blue-100 transition-colors mb-1 mr-1"><i class="ph-fill ph-file-text"></i> GPKD</button>`;
+                    if (c.images.cccd && c.images.cccd.length > 0) imagesBadge += `<button onclick="window.openLightbox('${encodeURIComponent(JSON.stringify(c.images.cccd))}')" class="inline-flex items-center gap-1 bg-purple-50 text-purple-600 px-2 py-1 rounded text-xs hover:bg-purple-100 transition-colors mb-1 mr-1"><i class="ph-fill ph-identification-card"></i> CCCD</button>`;
+                    if (c.images.store) imagesBadge += `<button onclick="window.openLightbox('${encodeURIComponent(JSON.stringify([c.images.store]))}')" class="inline-flex items-center gap-1 bg-teal-50 text-teal-600 px-2 py-1 rounded text-xs hover:bg-teal-100 transition-colors mb-1 mr-1"><i class="ph-fill ph-storefront"></i> Cửa hàng</button>`;
                 }
-                if(!imagesBadge) imagesBadge = '<span class="text-xs text-gray-400">Chưa có ảnh</span>';
+                if (!imagesBadge) imagesBadge = '<span class="text-xs text-gray-400">Chưa có ảnh</span>';
 
                 return `
                 <tr class="hover:bg-gray-50 transition-colors group">
@@ -822,10 +975,10 @@
                         ${formatDate(c.createdAt)}
                     </td>
                     <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                        <button onclick="openModal('edit', '${c.id}')" class="text-blue-600 hover:text-blue-900 bg-blue-50 p-2 rounded-lg mr-2 transition-colors opacity-0 group-hover:opacity-100">
+                        <button onclick="window.openModal('edit', '${c.id}')" class="text-blue-600 hover:text-blue-900 bg-blue-50 p-2 rounded-lg mr-2 transition-colors opacity-0 group-hover:opacity-100">
                             <i class="ph ph-pencil-simple text-lg"></i>
                         </button>
-                        <button onclick="openDeleteModal('${c.id}')" class="text-red-600 hover:text-red-900 bg-red-50 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100">
+                        <button onclick="window.openDeleteModal('${c.id}')" class="text-red-600 hover:text-red-900 bg-red-50 p-2 rounded-lg transition-colors opacity-0 group-hover:opacity-100">
                             <i class="ph ph-trash text-lg"></i>
                         </button>
                     </td>
@@ -846,4 +999,5 @@
 
     </script>
 </body>
+
 </html>
