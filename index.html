@@ -485,7 +485,7 @@
             <p class="text-sm text-gray-500 mb-6">Bạn có chắc chắn muốn xóa dữ liệu này không? Hành động này không thể
                 hoàn tác.</p>
             <div class="flex justify-center gap-3">
-                <button type="button" onclick="closeDeleteModal()"
+                <button type="button" onclick="window.closeDeleteModal()"
                     class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 w-1/2">
                     Hủy
                 </button>
@@ -500,7 +500,7 @@
     <!-- ================== LIGHTBOX MODAL ================== -->
     <div id="lightbox-modal"
         class="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-[100] hidden opacity-0 transition-opacity duration-300">
-        <button onclick="closeLightbox()"
+        <button onclick="window.closeLightbox()"
             class="absolute top-5 right-5 text-white hover:text-gray-300 focus:outline-none">
             <i class="ph ph-x text-4xl"></i>
         </button>
@@ -791,7 +791,7 @@
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
             if (user) {
-                fetchData(user.uid);
+                fetchData(); // Bỏ truyền UID đi vì bây giờ lấy data chung
             } else {
                 if (unsubscribeSnapshot) unsubscribeSnapshot();
                 customersData = [];
@@ -806,9 +806,9 @@
         });
 
         // --- 5. CRUD & FIRESTORE LOGIC ---
-        function fetchData(uid) {
-            // Theo chuẩn đường dẫn của hệ thống (Rule 1)
-            const customersRef = collection(db, 'artifacts', appId, 'users', uid, 'customers');
+        function fetchData() {
+            // FIX: Đổi đường dẫn thành `public/data/customers` để dùng chung trên mọi thiết bị
+            const customersRef = collection(db, 'artifacts', appId, 'public', 'data', 'customers');
 
             unsubscribeSnapshot = onSnapshot(customersRef,
                 (snapshot) => {
@@ -861,7 +861,8 @@
             btn.disabled = true;
 
             try {
-                const customersRef = collection(db, 'artifacts', appId, 'users', currentUser.uid, 'customers');
+                // FIX: Đổi đường dẫn lưu thành `public/data/customers`
+                const customersRef = collection(db, 'artifacts', appId, 'public', 'data', 'customers');
                 const data = {
                     name, phone, ownerPhone, address, vnidAddress,
                     bankOwner, bankAccount, bankName, bankBranch,
@@ -892,7 +893,8 @@
             if (!currentUser || !customerToDelete) return;
 
             try {
-                await deleteDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'customers', customerToDelete));
+                // FIX: Đổi đường dẫn xóa thành `public/data/customers`
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'customers', customerToDelete));
                 showToast("Đã xóa khách hàng!");
                 window.closeDeleteModal();
             } catch (error) {
